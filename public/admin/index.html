@@ -5,12 +5,96 @@
     <meta name="robots" content="noindex,nofollow" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <title>Sveltia CMS - Pixelog</title>
+    <style>
+      .slug-assist {
+        display: flex;
+        align-items: center;
+        gap: 12px;
+        flex-wrap: wrap;
+        min-height: 32px;
+      }
+
+      .slug-assist-button {
+        display: inline-flex;
+        flex: none;
+        align-items: center;
+        justify-content: center;
+        height: 32px;
+        padding: 0 8px;
+        border: 1px solid hsl(var(--sui-border-color-2-hsl, 210 5% 72%));
+        border-radius: var(--sui-button-medium-border-radius, 4px);
+        background-color: var(--sui-tertiary-background-color, hsl(210 5% 92%));
+        color: var(--sui-highlight-foreground-color, hsl(210 5% 5%));
+        font-family: inherit;
+        font-size: 15px;
+        font-weight: 400;
+        line-height: 1;
+        /* CMS の data-underline-links 設定より優先させる（ボタンなので下線は出さない） */
+        text-decoration: none !important;
+        white-space: nowrap;
+        cursor: pointer;
+        transition: background-color 0.15s;
+      }
+
+      .slug-assist-button:hover {
+        background-color: var(--sui-secondary-background-color, hsl(210 5% 95%));
+      }
+
+      .slug-assist-button:focus-visible {
+        outline: 2px solid var(--sui-focus-ring-color, hsl(210 70% 45%));
+        outline-offset: 1px;
+      }
+
+      .slug-assist-button[aria-disabled='true'] {
+        opacity: var(--sui-disabled-opacity, 0.35);
+        cursor: default;
+        pointer-events: none;
+      }
+    </style>
   </head>
   <body>
     <script src="https://unpkg.com/@sveltia/cms/dist/sveltia-cms.js"></script>
     <script>
       // プレビューペインの本文をサイトの記事本文に近いサイズにする
       CMS.registerPreviewStyle('/admin/preview.css');
+    </script>
+    <script>
+      const SLUG_GENERATOR_URL = 'https://chatgpt.com/?temporary-chat=true&q=';
+
+      const buildSlugPrompt = (title) =>
+        `次の日本語タイトルの記事に付ける英語のURLスラッグの候補を3つ出力してください。条件: 英小文字・数字・ハイフンのみ、3〜6語をハイフンで連結、日付・引用符・前置き・説明は不要。タイトル: ${title}`;
+
+      // 値を持たない UI 専用フィールド。
+      // タイトルが空のときはボタンを非活性にする（href を出さず、クリックも受け付けない）。
+      const SlugAssist = ({ entry }) => {
+        const title = String(entry?.getIn(['data', 'title']) ?? '').trim();
+        const disabled = title.length === 0;
+        const url = disabled
+          ? undefined
+          : `${SLUG_GENERATOR_URL}${encodeURIComponent(buildSlugPrompt(title))}`;
+
+        return html`
+          <div class="slug-assist">
+            <a
+              href=${url}
+              target="_blank"
+              rel="noopener noreferrer"
+              class="slug-assist-button"
+              aria-disabled=${disabled ? 'true' : 'false'}
+              tabindex=${disabled ? '-1' : '0'}
+            >ChatGPT</a>
+          </div>
+        `;
+      };
+
+      CMS.registerFieldType('slug_assist', SlugAssist);
+
+      // このフィールドは表示専用。Sveltia は空の任意フィールドも null で書き出すため、
+      // 保存直前に data から取り除いて frontmatter を汚さない。
+      CMS.registerEventListener({
+        name: 'preSave',
+        handler: ({ entry }) => entry.get('data').delete('slug_assist'),
+      });
     </script>
   </body>
 </html>

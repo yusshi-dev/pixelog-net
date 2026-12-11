@@ -55,8 +55,8 @@ collections:
       template: "{{published_at | date('YYYY-MM-DD')}}-{{slug}}"
       editable: true
       pattern:
-        - '^\d{4}-\d{2}-\d{2}-.+$'
-        - 'スラッグは日付（YYYY-MM-DD-）で始まる必要があります'
+        - '^\d{4}-\d{2}-\d{2}-[a-z0-9]+(-[a-z0-9]+)*$'
+        - 'スラッグは日付（YYYY-MM-DD-）＋英小文字・数字・ハイフンで入力してください'
 
     # 一覧は公開日時の降順（新しい記事が上）
     sortable_fields:
@@ -79,6 +79,14 @@ collections:
       - label: タイトル
         name: title
         widget: string
+
+      # AI にスラッグ案を作らせる表示専用ボタン。widget は public/admin/index.html で登録する。
+      # 値は保存しない（preSave で data から削除する）。
+      # required: false を付けないと「This field is required.」で保存がブロックされる。
+      - label: スラッグ生成
+        name: slug_assist
+        widget: slug_assist
+        required: false
 
       # format を指定しない場合、Sveltia は ISO 8601（例: 2026-09-12T13:35:00）で保存する。
       # これは Obsidian の「Date & time」プロパティの正規形式と一致する。
