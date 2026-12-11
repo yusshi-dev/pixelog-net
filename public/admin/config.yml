@@ -49,9 +49,14 @@ collections:
     media_folder: ''
     public_folder: ''
 
-    # フォルダ名 = yyyy-mm-dd-<編集可能なslug>
-    # {{fields._slug}} を指定すると、作成時にSlugフィールドが表示され手動で変更できる
-    slug: "{{published_at | date('YYYY-MM-DD')}}-{{fields._slug}}"
+    # フォルダ名 = yyyy-mm-dd-<slug>
+    # v5 では {{fields._slug}} が廃止されたため、タイトル由来の {{slug}} を使う。
+    slug:
+      template: "{{published_at | date('YYYY-MM-DD')}}-{{slug}}"
+      editable: true
+      pattern:
+        - '^\d{4}-\d{2}-\d{2}-.+$'
+        - 'スラッグは日付（YYYY-MM-DD-）で始まる必要があります'
 
     # 一覧は公開日時の降順（新しい記事が上）
     sortable_fields:
