@@ -10,10 +10,12 @@
     "build": "astro build",
     "preview": "astro preview",
     "astro": "astro",
-    "check:preview": "node scripts/check-preview-css.mjs"
+    "check:preview": "node scripts/check-preview-css.mjs",
+    "emoji:map": "node scripts/generate-emoji-map.mjs"
   },
   "dependencies": {
     "@astrojs/rss": "^4.0.18",
+    "animated-fluent-emojis": "^0.9.0",
     "astro": "^6.1.8",
     "markdown-it": "^14.3.0",
     "sanitize-html": "^2.17.5"
