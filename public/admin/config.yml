@@ -92,10 +92,12 @@ collections:
       # AI にスラッグ案を作らせる表示専用ボタン。widget は public/admin/index.html で登録する。
       # 値は保存しない（preSave で data から削除する）。
       # required: false を付けないと「This field is required.」で保存がブロックされる。
+      # preview: false でプレビューペインには出さない（編集画面には表示する）。
       - label: スラッグ生成
         name: slug_assist
         widget: slug_assist
         required: false
+        preview: false
 
       # format を指定しない場合、Sveltia は ISO 8601（例: 2026-09-12T13:35:00）で保存する。
       # これは Obsidian の「Date & time」プロパティの正規形式と一致する。
