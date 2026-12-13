@@ -63,23 +63,23 @@ hr {
    サイトと共通: デザイントークン（global.css と同じ値）
    ========================================================= */
 :root {
-  --canvas:   #f4f2ef;
+  --canvas:   #f6f7f9;
   --surface:  #ffffff;
-  --sunken:   #efece7;
-  --ink:      #1b1a17;
-  --ink2:     #4a463f;
-  --ink3:     #6e675d;
-  --brand:    #ff6e1e;
-  --brandink: #c2400a;
-  --bar:      #cfc5b8;
-  --barzero:  #e0d8cd;
-  --line:     rgba(27, 26, 23, 0.12);
-  --leader:   rgba(27, 26, 23, 0.28);
-  --code:     #1b1a17;
-  --codeink:  #e7e1d8;
-  --note:     #5f7d8c;
-  --caution:  #b07d1f;
-  --warning:  #b5524a;
+  --sunken:   #eef0f3;
+  --ink:      #1a1d21;
+  --ink2:     #474d55;
+  --ink3:     #666d77;
+  --brand:    #2c6e63;
+  --brandink: #245c53;
+  --bar:      #c7cdd6;
+  --barzero:  #e1e5ea;
+  --line:     rgba(26, 29, 33, 0.12);
+  --leader:   rgba(26, 29, 33, 0.28);
+  --code:     #1a1d21;
+  --codeink:  #e9edf2;
+  --note:     #4c7284;
+  --caution:  #8a5a12;
+  --warning:  #b04c46;
 
   --font-sans: "Noto Sans JP", "Hiragino Kaku Gothic ProN", "Hiragino Sans", "Yu Gothic UI",
     "Yu Gothic", Meiryo, system-ui, sans-serif;
@@ -98,23 +98,23 @@ hr {
 /* OS がダークモードのとき（Sveltia CMS も OS の設定に追従する） */
 @media (prefers-color-scheme: dark) {
   :root {
-    --canvas:   #141311;
-    --surface:  #1d1b18;
-    --sunken:   #262320;
-    --ink:      #ece7df;
-    --ink2:     #b6aea2;
-    --ink3:     #8d8578;
-    --brand:    #ff6e1e;
-    --brandink: #ff6e1e;
-    --bar:      #4a443c;
-    --barzero:  #2e2a25;
-    --line:     rgba(236, 231, 223, 0.16);
-    --leader:   rgba(236, 231, 223, 0.3);
-    --code:     #26231f;
-    --codeink:  #e7e1d8;
-    --note:     #8fb0c0;
-    --caution:  #d6a44a;
-    --warning:  #d98b83;
+    --canvas:   #121417;
+    --surface:  #1a1d21;
+    --sunken:   #22262b;
+    --ink:      #e8ebef;
+    --ink2:     #b2b8c0;
+    --ink3:     #858d97;
+    --brand:    #5fa89b;
+    --brandink: #8fd0c2;
+    --bar:      #444b54;
+    --barzero:  #2a2f35;
+    --line:     rgba(232, 235, 239, 0.16);
+    --leader:   rgba(232, 235, 239, 0.3);
+    --code:     #1f2328;
+    --codeink:  #e9edf2;
+    --note:     #8fb2c4;
+    --caution:  #d1a954;
+    --warning:  #d9938c;
   }
 }
 
