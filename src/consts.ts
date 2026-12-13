@@ -12,7 +12,6 @@ export const ADSENSE_CLIENT = "ca-pub-9027963984337121";
 
 /** グローバルナビ。key は各ページの current と対応する */
 export const NAV_ITEMS = [
-  { key: "posts", href: "/", label: "記事" },
   { key: "categories", href: "/categories/", label: "カテゴリ" },
   { key: "tags", href: "/tags/", label: "タグ" },
   { key: "about", href: "/about/", label: "このサイトについて" },
