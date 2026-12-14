@@ -7,9 +7,6 @@ export const SITE = {
   ogImage: "/ogp.png",
 } as const;
 
-/** Google AdSense のパブリッシャーID */
-export const ADSENSE_CLIENT = "ca-pub-9027963984337121";
-
 /** グローバルナビ。key は各ページの current と対応する */
 export const NAV_ITEMS = [
   { key: "categories", href: "/categories/", label: "カテゴリ" },
