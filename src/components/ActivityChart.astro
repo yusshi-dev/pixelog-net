@@ -13,12 +13,12 @@ const { monthActivity, activityPostCount, activityMonths } = Astro.props;
 const counts = monthActivity.map((item) => item.count);
 const max = Math.max(...counts, 1);
 
-// 最多件数の月が複数あるときは、いちばん新しい月だけを強調する
-const peakIndex = counts.lastIndexOf(max);
+// 件数に関わらず、いちばん新しい月だけを強調する
+const latestIndex = counts.length - 1;
 
 const barColor = (count: number, index: number) => {
   if (count === 0) return "bg-barzero";
-  return index === peakIndex ? "bg-brand" : "bg-bar";
+  return index === latestIndex ? "bg-brand" : "bg-bar";
 };
 
 // 0件の月は細い線だけ残して、書かなかった月も見えるようにする

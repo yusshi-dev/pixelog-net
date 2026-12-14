@@ -34,7 +34,7 @@ const Wordmark = isHome ? "h1" : "div";
 
   <div class="absolute inset-x-0 top-0">
     <div class="mx-auto flex h-16 max-w-page items-center justify-between px-6">
-      <details class="relative">
+      <details class="relative" data-menu>
         <summary class="grid h-11 w-11 cursor-pointer place-items-center rounded-full text-white/85 transition hover:bg-white/15 hover:text-white">
           <span class="sr-only">メニュー</span>
           <svg
@@ -92,3 +92,14 @@ const Wordmark = isHome ? "h1" : "div";
     </div>
   </div>
 </section>
+
+<script>
+  const menu = document.querySelector<HTMLDetailsElement>("[data-menu]");
+  if (menu) {
+    document.addEventListener("click", (event) => {
+      if (menu.open && event.target instanceof Node && !menu.contains(event.target)) {
+        menu.open = false;
+      }
+    });
+  }
+</script>
